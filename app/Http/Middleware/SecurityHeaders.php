@@ -32,7 +32,16 @@ class SecurityHeaders
             "frame-src 'self' https://*.flutterwave.com https://*.tawk.to https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://www.recaptcha.net/recaptcha/",
             "form-action 'self' https://*.flutterwave.com https://*.tawk.to",
         ]));
-        if ($request->user() && ($request->is('account') || $request->is('account/*') || $request->is('admin') || $request->is('admin/*') || $request->is('checkout/*') || $request->is('payments/*') || $request->is('downloads/*'))) {
+        $noStoreSurface = $request->routeIs([
+            'login',
+            'register',
+            'password.*',
+            'verification.*',
+            'auth.google.*',
+            'account.*',
+            'admin.*',
+        ]) || $request->is('reset-password/*');
+        if ($noStoreSurface || ($request->user() && ($request->is('account') || $request->is('account/*') || $request->is('admin') || $request->is('admin/*') || $request->is('checkout/*') || $request->is('payments/*') || $request->is('downloads/*')))) {
             $response->headers->set('Cache-Control', 'private, no-store, max-age=0');
             $response->headers->set('Pragma', 'no-cache');
             $response->headers->set('Expires', '0');

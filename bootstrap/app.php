@@ -17,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withCommands([__DIR__.'/../app/Console/Commands'])
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->prependToGroup('web', \App\Http\Middleware\ConfigurePortalSessionCookie::class);
         $middleware->append(\App\Http\Middleware\RequestContext::class);
         $middleware->append(\App\Http\Middleware\RedirectPortalEntryPoints::class);
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);

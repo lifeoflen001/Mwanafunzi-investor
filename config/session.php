@@ -132,6 +132,13 @@ return [
         Str::slug((string) env('APP_NAME', 'laravel')).'-session'
     ),
 
+    // The request middleware adds a host suffix for public/client/admin
+    // surfaces. Keep this value stable when configuration is cached.
+    'portal_cookie_base' => env(
+        'SESSION_COOKIE',
+        Str::slug((string) env('APP_NAME', 'laravel')).'-session'
+    ),
+
     /*
     |--------------------------------------------------------------------------
     | Session Cookie Path

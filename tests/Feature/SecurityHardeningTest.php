@@ -2,11 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Http\Middleware\ConfigurePortalSessionCookie;
 use App\Models\User;
 use App\Models\SiteSetting;
 use App\Services\RecaptchaService;
 use App\Support\Totp;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
@@ -136,6 +138,28 @@ class SecurityHardeningTest extends TestCase
             ->tap(function ($response): void {
                 $this->assertStringContainsString('no-store', (string) $response->headers->get('Cache-Control'));
             });
+    }
+
+    public function test_portal_sessions_use_host_specific_cookies_and_auth_pages_are_not_cached(): void
+    {
+        config(['portals.enabled' => true]);
+
+        $client = $this->get('https://client.mwanafunziinvestor.com/login');
+        $admin = $this->get('https://admin.mwanafunziinvestor.com/login');
+        $public = $this->get('https://mwanafunziinvestor.com/login');
+
+        $this->assertTrue($client->isOk());
+        $this->assertTrue($admin->isOk());
+        $this->assertTrue($public->isRedirect());
+        $this->assertStringContainsString('no-store', (string) $client->headers->get('Cache-Control'));
+        $this->assertStringContainsString('no-store', (string) $admin->headers->get('Cache-Control'));
+
+        $middleware = new ConfigurePortalSessionCookie;
+        $next = fn () => response('', 204);
+        $middleware->handle(Request::create('https://client.mwanafunziinvestor.com/login'), $next);
+        $this->assertSame(config('session.portal_cookie_base').'-client', config('session.cookie'));
+        $middleware->handle(Request::create('https://admin.mwanafunziinvestor.com/login'), $next);
+        $this->assertSame(config('session.portal_cookie_base').'-admin', config('session.cookie'));
     }
 
     public function test_sandbox_gateway_is_disabled_when_configuration_marks_it_unsafe(): void
