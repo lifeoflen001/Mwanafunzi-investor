@@ -17,11 +17,15 @@ class PhaseOneCompanyPositioningTest extends TestCase
         $this->get(route('home'))
             ->assertOk()
             ->assertSee('Practical education.')
-            ->assertSee('Useful software.')
-            ->assertSee('Professional creative work.')
+            ->assertSee('Business software.')
+            ->assertSee('Creative production.')
+            ->assertSee('Mwanafunzi Investor brings together financial education, custom software development, and photography and video production for individuals and organisations.')
             ->assertSee('Explore our divisions')
+            ->assertSee('Explore what we do')
+            ->assertSee('Financial Academy')
+            ->assertSee('Digital Software')
+            ->assertSee('Creative Studio')
             ->assertSee('Student of Money')
-            ->assertSee('What can we help you do?')
             ->assertSee('How we work')
             ->assertDontSee('Explore Tools');
 

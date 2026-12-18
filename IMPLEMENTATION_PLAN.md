@@ -13,6 +13,9 @@
 - [x] Add non-destructive migration, feature coverage and project documentation.
 - [x] Correct the production legacy About hero copy and final homepage CTA through an additive migration.
 - [x] Prevent placeholder rich-text markup from rendering as visible team-section copy.
+- [x] Replace the homepage generic hero imagery with a clean brand surface and product-led company positioning.
+- [x] Add an accessible Financial Academy / Digital Software / Creative Studio showcase with real-project evidence fallback behavior.
+- [x] Preserve CMS homepage overrides through an additive product-led copy migration.
 
 ### QA findings still open before Phase 1 can be marked complete
 
@@ -21,6 +24,7 @@
 - [ ] Capture browser-console output and investigate any third-party script errors separately from application tests.
 - [ ] Resolve the finance-specific mission/vision and homepage framework content after the owner confirms whether those sections remain on company-level pages.
 - [ ] Confirm production SEO/Search Console recrawl and metadata visibility after the copy correction.
+- [ ] Complete a live browser review of the new division tabs at desktop, tablet and mobile widths, including keyboard traversal and console capture.
 
 ## Phase 2 — not started
 

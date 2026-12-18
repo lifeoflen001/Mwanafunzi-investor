@@ -2,6 +2,14 @@
 
 ## Phase 1 — 2026-12-18
 
+### Product-led homepage update — 2026-12-18
+
+- Replaced the homepage hero’s generic background image with a clean, content-driven hero and the approved company positioning.
+- Added regression coverage for the new hero copy and all three division labels.
+- Added an accessible tabbed division showcase with arrow-key, Home/End and click behavior; panels use real featured project media only when available.
+- Added `2026_12_18_000003_product_led_homepage.php`, which updates known legacy homepage defaults while preserving later CMS edits.
+- No backend workflow, authentication, portal, project, testimonial, media or commerce behavior was changed.
+
 ### Checks performed
 
 - `php -l app/Http/Controllers/PublicSiteController.php` — passed.
@@ -12,8 +20,11 @@
 - `php artisan view:clear` — passed.
 - `php artisan view:cache` — passed.
 - `npm run build` — passed with Vite production output.
-- `php artisan test` — passed: **192 tests, 1,747 assertions** in 14.05 seconds on the final serial run.
-- `php artisan test --filter PhaseOneCompanyPositioningTest` — passed: 1 test, 23 assertions.
+- `php artisan test` — passed: **192 tests, 1,751 assertions** in 30.22 seconds on the final serial run.
+- `php artisan test --filter PhaseOneCompanyPositioningTest` — passed: 1 test, 27 assertions.
+- `php -l database/migrations/2026_12_18_000003_product_led_homepage.php` — passed.
+- `npm run build` — passed with Vite production output after the homepage interaction update.
+- `php artisan view:cache` — passed after the homepage Blade restructuring.
 
 ### Critical QA review — 2026-12-18
 
