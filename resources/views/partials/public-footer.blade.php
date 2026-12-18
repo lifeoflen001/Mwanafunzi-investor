@@ -8,10 +8,10 @@
     $whatsapp = $whatsapp ?? \App\Models\SiteSetting::getValue('contact_whatsapp');
     $location = $location ?? \App\Models\SiteSetting::getValue('contact_location', $footerContactDefaults['location']);
     $phoneHref = '+'.ltrim(preg_replace('/\D+/', '', $phone), '+');
-    $footerCopy = trim(preg_replace('/\s+/', ' ', str_replace('\\n', ' ', (string) ($footerCopy ?? 'Student of Money. Probability. Systems. Discipline.'))));
+    $footerCopy = trim(preg_replace('/\s+/', ' ', str_replace('\\n', ' ', (string) ($footerCopy ?? 'Education, software and creative work for practical needs.'))));
     $footerCopyright = $footerCopyright ?? \App\Models\SiteSetting::getValue('footer_copyright', '© '.date('Y').' '.$brandName);
     $footerBottomStatement = $footerBottomStatement ?? \App\Models\SiteSetting::getValue('footer_bottom_statement', 'ALWAYS A MWANAFUNZI.');
-    $footerBrandContext = \App\Models\SiteSetting::getValue('footer_brand_context', 'Clear, practical lessons on markets, risk and probability.');
+    $footerBrandContext = \App\Models\SiteSetting::getValue('footer_brand_context', 'Mwanafunzi Investor works across financial education, digital software and creative production. Choose a division to explore its services, work and next steps.');
     $footerCompanyLabel = \App\Models\SiteSetting::getValue('footer_company_label', 'Company');
     $footerExploreLabel = \App\Models\SiteSetting::getValue('footer_explore_label', 'Explore');
     $footerLegalLabel = \App\Models\SiteSetting::getValue('footer_legal_label', 'Legal');

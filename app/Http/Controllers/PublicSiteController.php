@@ -137,6 +137,7 @@ class PublicSiteController extends Controller
         $featuredProjects = Project::published()->where('is_featured', true)->with(['services', 'gallery'])->orderBy('display_order')->limit(4)->get();
         $featuredServices = Service::active()->where('is_featured', true)->orderBy('sort_order')->limit(4)->get();
         $featuredTestimonials = Testimonial::published()->where('is_featured', true)->with('project')->orderBy('sort_order')->limit(8)->get();
+        $teamMembers = TeamMember::active()->orderBy('sort_order')->orderBy('name')->limit(3)->get();
         PublicHero::preloadMedia($featuredProjects->pluck('featured_image')->merge($featuredServices->pluck('featured_image')));
         $this->preloadTestimonialMedia($featuredTestimonials);
 
@@ -149,6 +150,7 @@ class PublicSiteController extends Controller
             'featuredServices' => $featuredServices,
             'featuredProjects' => $featuredProjects,
             'featuredTestimonials' => $featuredTestimonials,
+            'teamMembers' => $teamMembers,
         ]);
     }
 
@@ -497,6 +499,12 @@ class PublicSiteController extends Controller
         $data = ['page' => $cmsPage];
         if ($page === 'about') {
             $data['teamMembers'] = $this->teamMembers();
+            $data['businessUnits'] = BusinessUnit::active()->orderBy('sort_order')->get();
+            $data['serviceRoutes'] = [
+                'forex' => route('forex-academy'),
+                'development' => route('digital-systems'),
+                'studio' => route('creative-studio'),
+            ];
         }
 
         return view("public.pages.{$page}", $data);

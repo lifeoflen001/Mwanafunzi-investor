@@ -6,7 +6,7 @@
     $phone = \App\Models\SiteSetting::getValue('contact_phone', '+255 787 172 686');
     $whatsapp = \App\Models\SiteSetting::getValue('contact_whatsapp');
     $location = \App\Models\SiteSetting::getValue('contact_location', 'Tanzania');
-    $footerCopy = \App\Models\SiteSetting::getValue('footer_copy', 'Student of Money. Probability. Systems. Discipline.');
+    $footerCopy = \App\Models\SiteSetting::getValue('footer_copy', 'Education, software and creative work for practical needs.');
     $footerCopyright = \App\Models\SiteSetting::getValue('footer_copyright', '© '.date('Y').' '.$brandName);
     $footerBottomStatement = \App\Models\SiteSetting::getValue('footer_bottom_statement', 'ALWAYS A MWANAFUNZI.');
     $headerContactLabel = \App\Models\SiteSetting::getValue('header_contact_label', 'Contact us');

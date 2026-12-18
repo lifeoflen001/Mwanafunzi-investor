@@ -6,7 +6,7 @@ $email = \App\Models\SiteSetting::getValue('contact_email', 'mwanafunziinvestor@
 $phone = \App\Models\SiteSetting::getValue('contact_phone', '+255 787 172 686');
 $whatsapp = \App\Models\SiteSetting::getValue('contact_whatsapp');
 $location = \App\Models\SiteSetting::getValue('contact_location', 'Tanzania');
-$footerCopy = \App\Models\SiteSetting::getValue('footer_copy', 'Student of Money.\nProbability. Systems. Discipline.');
+$footerCopy = \App\Models\SiteSetting::getValue('footer_copy', 'Education, software and creative work for practical needs.');
 $footerCopyright = \App\Models\SiteSetting::getValue('footer_copyright', '© '.date('Y').' '.$brandName);
 $footerBottomStatement = \App\Models\SiteSetting::getValue('footer_bottom_statement', 'ALWAYS A MWANAFUNZI.');
 $headerContactLabel = \App\Models\SiteSetting::getValue('header_contact_label', 'Contact Us');
@@ -16,7 +16,7 @@ $appleTouchIconUrl = asset('apple-touch-icon.png').'?v=favicon4';
 $socialImage = \App\Models\SiteSetting::getValue('default_social_image') ?: config('public.hero_defaults.home');
 $socialImageData = \App\Support\PublicHero::candidate($socialImage);
 $socialImageUrl = $socialImageData['url'] ?? asset(config('public.hero_defaults.home'));
-$seoDescription = \App\Models\SiteSetting::getValue('default_seo_description', 'Financial education for systematic trading, probability, risk management and disciplined portfolio thinking.');
+$seoDescription = \App\Models\SiteSetting::getValue('default_seo_description', 'Explore Financial Academy, Digital Software and Creative Studio at Mwanafunzi Investor in Tanzania.');
 $riskDisclaimer = \App\Models\SiteSetting::getValue('risk_disclaimer', 'Educational content only. This is not personalised financial advice. Trading involves risk.');
 $businessUnits = \App\Models\BusinessUnit::query()->active()->orderBy('sort_order')->get();
 $headerNavigation = \App\Models\NavigationItem::with('children')->visible()->where('location', 'header')->whereNull('parent_id')->get();
@@ -34,7 +34,7 @@ if ($homeFinalSecondaryUrl === '#tools') $homeFinalSecondaryUrl = route('tools')
 $serviceRoutes = ['forex' => route('forex-academy'), 'development' => route('digital-systems'), 'studio' => route('creative-studio')];
 $serviceImages = ['forex' => config('public.hero_defaults.learn'), 'development' => config('public.hero_defaults.tools'), 'studio' => config('public.hero_defaults.about')];
 $serviceEyebrows = ['forex' => 'Learn', 'development' => 'Build', 'studio' => 'Create'];
-$homeTitleHtml = $homePage?->hero_title && $homePage?->hero_highlight ? e($homePage->hero_title).'<br> <em>'.e($homePage->hero_highlight).'</em>' : ($homePage?->hero_title ? null : 'Become a<br> <em>Student of Money.</em>');
+$homeTitleHtml = $homePage?->hero_title && $homePage?->hero_highlight ? e($homePage->hero_title).'<br> <em>'.e($homePage->hero_highlight).'</em>' : ($homePage?->hero_title ? null : 'Practical education.<br> <em>Useful work.</em>');
 $homeHeroPrimaryLabel = $homePage?->hero_primary_label;
 $homeHeroPrimaryUrl = $homePage?->hero_primary_url;
 $homeHeroSecondaryLabel = $homePage?->hero_secondary_label;
@@ -107,16 +107,15 @@ $homeOgImageUrl = $homeOgImage['url'] ?? $socialImageUrl;
         </div>
     </header>
     <main id="main-content" class="mother-home">
-        <x-public-hero id="top" class="hero hero-home-hero" :eyebrow="$homePage?->hero_eyebrow ?: 'BUILD • LEARN • CREATE • INVEST'" :title="$homePage?->hero_title ?: 'Become a Student of Money.'" :title-html="$homeTitleHtml" :summary="$homePage?->hero_summary ?: 'Learn carefully. Build useful systems. Create work with a point of view.'" setting="hero_home_image" :fallback-image="config('public.hero_defaults.home')" :overlay="$homePage?->hero_overlay ?: 'strong'">
+        <x-public-hero id="top" class="hero hero-home-hero" :eyebrow="$homePage?->hero_eyebrow ?: 'Mwanafunzi Investor | Tanzania'" :title="$homePage?->hero_title ?: 'Practical education. Useful software. Professional creative work.'" :title-html="$homeTitleHtml" :summary="$homePage?->hero_summary ?: 'Mwanafunzi Investor brings together financial education, custom software development and creative production through three focused divisions.'" setting="hero_home_image" :fallback-image="config('public.hero_defaults.home')" :overlay="$homePage?->hero_overlay ?: 'strong'">
             <div class="hero-buttons">
-                @if($homeHeroPrimaryLabel && $homeHeroPrimaryUrl)<a class="button button-accent" href="{{ \App\Support\Seo::resolve($homeHeroPrimaryUrl, '#') }}" target="{{ $homePage?->hero_primary_target ?: '_self' }}" @if(($homePage?->hero_primary_target ?: '_self') === '_blank') rel="noopener" @endif>{{ $homeHeroPrimaryLabel }} <span aria-hidden="true">↗</span></a>@endif
-                @if($homeHeroSecondaryLabel && $homeHeroSecondaryUrl)<a class="text-link text-link-light" href="{{ \App\Support\Seo::resolve($homeHeroSecondaryUrl, '#') }}" target="{{ $homePage?->hero_secondary_target ?: '_self' }}" @if(($homePage?->hero_secondary_target ?: '_self') === '_blank') rel="noopener" @endif>{{ $homeHeroSecondaryLabel }} <span aria-hidden="true">→</span></a>@endif
+                <a class="button button-accent" href="{{ \App\Support\Seo::resolve($homeHeroPrimaryUrl ?: '#divisions', '#divisions') }}" target="{{ $homePage?->hero_primary_target ?: '_self' }}" @if(($homePage?->hero_primary_target ?: '_self') === '_blank') rel="noopener" @endif>{{ $homeHeroPrimaryLabel ?: 'Explore our divisions' }} <span aria-hidden="true">↗</span></a>
+                <a class="text-link text-link-light" href="{{ \App\Support\Seo::resolve($homeHeroSecondaryUrl ?: route('contact'), route('contact')) }}" target="{{ $homePage?->hero_secondary_target ?: '_self' }}" @if(($homePage?->hero_secondary_target ?: '_self') === '_blank') rel="noopener" @endif>{{ $homeHeroSecondaryLabel ?: 'Contact the team' }} <span aria-hidden="true">→</span></a>
             </div>
-            @if($homeHeroNote)<p class="hero-note">{{ $homeHeroNote }}</p>@else<p class="hero-note">Systems <i></i> Learning <i></i> Creative work</p>@endif
+            <p class="hero-note">{{ $homeHeroNote ?: 'Financial Academy · Digital Software · Creative Studio' }}</p>
             <x-slot:aside>
                 <div class="hero-aside">
-                    <div class="hero-aside-rule"></div>@if($homeHeroAside)<p>{!! nl2br(e($homeHeroAside)) !!}@else
-                    <p>One mother brand.<br>Three ways to move.</p>@endif @if($homeHeroAsideIndex)<span>{{ $homeHeroAsideIndex }}</span>@else<span>01 / 03</span>@endif
+                    <div class="hero-aside-rule"></div><p>{!! nl2br(e($homeHeroAside ?: "Three focused services.\nOne practical next step.")) !!}</p><span>{{ $homeHeroAsideIndex ?: '01 / 03' }}</span>
                 </div>
             </x-slot:aside>
         </x-public-hero>
@@ -146,6 +145,73 @@ $homeOgImageUrl = $homeOgImage['url'] ?? $socialImageUrl;
                     @if($divisions->body)<p class="body-copy">{{ $divisions->body }}</p>@endif
                 </div>
                 <div class="mother-service-list">@foreach($businessUnits as $businessUnit)<x-service-preview :index="str_pad($loop->iteration, 2, '0', STR_PAD_LEFT)" :title="$businessUnit->name" :summary="$businessUnit->description" :href="$serviceRoutes[$businessUnit->slug] ?? route($businessUnit->route_name)" :image="$serviceImages[$businessUnit->slug] ?? config('public.hero_defaults.default')" :eyebrow="$serviceEyebrows[$businessUnit->slug] ?? 'Explore'" :tone="$businessUnit->slug" />@endforeach</div>
+            </div>
+        </section>
+        @endif
+
+        @if($featuredProjects->isNotEmpty())
+        <section class="mother-home-selected section" id="selected-work" aria-labelledby="selected-work-heading">
+            <div class="container">
+                <div class="split-heading">
+                    <div>
+                        <p class="eyebrow"><span class="eyebrow-line"></span> Selected work</p>
+                        <h2 id="selected-work-heading">Work that shows what we can do.</h2>
+                    </div>
+                    <p class="body-copy">Explore selected projects across software development and creative production. Each project includes its scope and current status so you can understand the work behind it.</p>
+                </div>
+                <div class="portfolio-project-grid mother-home-project-grid">
+                    @foreach($featuredProjects as $project)
+                        @php($projectImage = $project->featured_image ? \App\Support\PublicHero::candidate($project->featured_image) : null)
+                        <a class="portfolio-project-card" href="{{ route('projects.show', $project) }}">
+                            @if($projectImage)<img src="{{ $projectImage['url'] }}" @if($projectImage['srcset']) srcset="{{ $projectImage['srcset'] }}" sizes="(max-width: 760px) 100vw, 33vw" @endif alt="{{ $project->title }}" loading="lazy">@endif
+                            <div><span>{{ $project->statusLabel() }}@if($project->project_type) · {{ $project->project_type }}@endif</span><h3>{{ $project->title }}</h3><p>{{ $project->short_description }}</p><strong class="text-link">View project <span aria-hidden="true">→</span></strong></div>
+                        </a>
+                    @endforeach
+                </div>
+                <a class="text-link mother-home-section-link" href="{{ route('projects') }}">View all projects <span aria-hidden="true">→</span></a>
+            </div>
+        </section>
+        @endif
+
+        <section class="mother-home-process section" id="how-we-work" aria-labelledby="how-we-work-heading">
+            <div class="container">
+                <div class="split-heading">
+                    <div>
+                        <p class="eyebrow"><span class="eyebrow-line"></span> How we work</p>
+                        <h2 id="how-we-work-heading">A clear process from first conversation to delivery.</h2>
+                    </div>
+                    <p class="body-copy">We ask about the goal, agree the scope, do the work in visible stages, then review the result before handover.</p>
+                </div>
+                <div class="mother-home-process-grid">
+                    @foreach([
+                        ['title' => 'Understand', 'body' => 'We ask about the goal, users and constraints.'],
+                        ['title' => 'Agree the scope', 'body' => 'We define deliverables, responsibilities and priorities.'],
+                        ['title' => 'Do the work', 'body' => 'We build or produce in agreed stages.'],
+                        ['title' => 'Review and hand over', 'body' => 'We test, share the finished work and explain what comes next.'],
+                    ] as $step)
+                        <div><span>{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><h3>{{ $step['title'] }}</h3><p>{{ $step['body'] }}</p></div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        @if($teamMembers->isNotEmpty())
+        <section class="mother-home-team section" id="meet-the-team" aria-labelledby="meet-the-team-heading">
+            <div class="container">
+                <div class="split-heading">
+                    <div><p class="eyebrow"><span class="eyebrow-line"></span> The people behind the work</p><h2 id="meet-the-team-heading">A small team with practical responsibilities.</h2></div>
+                    <p class="body-copy">Meet the people responsible for the education, software and creative work published here.</p>
+                </div>
+                <div class="mother-home-team-grid">
+                    @foreach($teamMembers as $member)
+                        <a class="mother-home-team-card" href="{{ route('team.show', $member->slug) }}">
+                            @php($memberImage = $member->portrait ? \App\Support\PublicHero::candidate($member->portrait) : null)
+                            @if($memberImage)<img src="{{ $memberImage['url'] }}" @if($memberImage['srcset']) srcset="{{ $memberImage['srcset'] }}" sizes="(max-width: 760px) 100vw, 30vw" @endif alt="{{ $member->name }}" loading="lazy">@endif
+                            <div><span>{{ $member->role ?: 'Mwanafunzi Investor team' }}</span><h3>{{ $member->name }}</h3><p>{{ $member->short_intro }}</p><strong aria-hidden="true">↗</strong></div>
+                        </a>
+                    @endforeach
+                </div>
+                <a class="text-link mother-home-section-link" href="{{ route('about') }}#meet-the-team">Meet the team <span aria-hidden="true">→</span></a>
             </div>
         </section>
         @endif

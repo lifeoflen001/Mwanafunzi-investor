@@ -44,6 +44,36 @@
     @if($missionPayload['vision_enabled'] ?? true)<article><p class="eyebrow">{{ $missionPayload['vision_label'] ?? 'Our vision' }}</p>@if(!empty($missionPayload['vision_heading']))<h3>{{ $missionPayload['vision_heading'] }}</h3>@endif<div class="rich-copy">{!! \App\Support\RichText::render($missionPayload['vision_body'] ?? '') !!}</div></article>@endif
 </div></div></section>
 @endif
+@php
+    $cmsWhatWeDo = $page?->sections?->where('is_enabled', true)->firstWhere('key', 'what-we-do');
+@endphp
+@if($cmsWhatWeDo && !empty($businessUnits))
+<section class="about-divisions-section platform-section" id="what-we-do" aria-labelledby="what-we-do-heading">
+    <div class="container">
+        <div class="split-heading">
+            <div><p class="eyebrow"><span class="eyebrow-line"></span>{{ \App\Support\CmsContent::value($cmsWhatWeDo, 'eyebrow', 'What we do') }}</p><h2 id="what-we-do-heading">{{ $cmsWhatWeDo->heading }}</h2></div>
+            @if($cmsWhatWeDo->body)<p class="body-copy">{{ $cmsWhatWeDo->body }}</p>@endif
+        </div>
+        <div class="about-division-grid">
+            @foreach($businessUnits as $businessUnit)
+                @php
+                    $divisionCopy = [
+                        'forex' => ['summary' => 'Structured financial education covering market foundations, probability, trading systems and risk management.', 'cta' => 'Explore Financial Academy'],
+                        'development' => ['summary' => 'Websites, management systems, customer portals, dashboards and integrations designed around the way organisations work.', 'cta' => 'Explore Digital Software'],
+                        'studio' => ['summary' => 'Photography, videography and creative production for events, brands, individuals and organisations.', 'cta' => 'Explore Creative Studio'],
+                    ][$businessUnit->slug] ?? ['summary' => $businessUnit->description, 'cta' => 'Explore '.$businessUnit->name];
+                @endphp
+                <a class="about-division-card" href="{{ $serviceRoutes[$businessUnit->slug] ?? route($businessUnit->route_name) }}">
+                    <span>{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                    <h3>{{ $businessUnit->name }}</h3>
+                    <p>{{ $divisionCopy['summary'] }}</p>
+                    <strong>{{ $divisionCopy['cta'] }} <span aria-hidden="true">↗</span></strong>
+                </a>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endif
 @if($cmsApproach)
 <section class="platform-dark"><div class="container two-column"><div><p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> {{ $cmsApproach->payload['eyebrow'] ?? '' }}</p><h2>{{ $cmsApproach->heading }}</h2></div><div><div class="rich-copy">{!! \App\Support\RichText::render($cmsApproach->body) !!}</div>@if($cmsApproach->cta_label && $cmsApproach->cta_url)<a class="button button-accent" href="{{ $cmsApproach->cta_url }}">{{ $cmsApproach->cta_label }} <span aria-hidden="true">↗</span></a>@endif</div></div></section>
 @endif
