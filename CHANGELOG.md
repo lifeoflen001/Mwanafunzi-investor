@@ -1,13 +1,5 @@
 # Changelog
 
-## 2026-12-18 — Product-led homepage direction
-
-- Replaced the homepage’s generic full-screen hero image with the approved media-free positioning: `Practical education. Business software. Creative production.`
-- Added an accessible three-division showcase for Financial Academy, Digital Software and Creative Studio with keyboard navigation, mobile stacking and restrained transitions.
-- Used published project media only when a real featured project is available; otherwise the showcase presents an honest typographic evidence panel instead of a fabricated product screen.
-- Added non-destructive legacy-copy guards so the new default copy appears without removing future CMS overrides.
-- Preserved public routes, project records, authentication, CMS editing and existing non-homepage hero behavior.
-
 ## 2026-12-18 — Phase 1 website improvement
 
 - Restructured the public homepage around the three existing business divisions.

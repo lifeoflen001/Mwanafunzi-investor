@@ -80,37 +80,6 @@ document.querySelectorAll('[data-faq-accordion]').forEach((details) => {
         else answer.style.height = 'auto';
     });
 });
-
-/* Homepage division showcase: tabs stay keyboard accessible and work without a dependency. */
-const divisionShowcase = document.querySelector('[data-division-showcase]');
-if (divisionShowcase) {
-    const divisionTabs = [...divisionShowcase.querySelectorAll('[data-division-tab]')];
-    const divisionPanels = [...divisionShowcase.querySelectorAll('[data-division-panel]')];
-    const activateDivision = (slug, moveFocus = false) => {
-        divisionTabs.forEach((tab) => {
-            const active = tab.dataset.divisionTab === slug;
-            tab.setAttribute('aria-selected', String(active));
-            tab.tabIndex = active ? 0 : -1;
-        });
-        divisionPanels.forEach((panel) => { panel.hidden = panel.dataset.divisionPanel !== slug; });
-        if (moveFocus) divisionShowcase.querySelector(`[data-division-tab="${slug}"]`)?.focus();
-    };
-    divisionTabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => activateDivision(tab.dataset.divisionTab));
-        tab.addEventListener('keydown', (event) => {
-            const direction = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? 1 : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 0;
-            if (event.key === 'Home' || event.key === 'End') {
-                event.preventDefault();
-                const target = event.key === 'Home' ? divisionTabs[0] : divisionTabs[divisionTabs.length - 1];
-                activateDivision(target.dataset.divisionTab, true);
-            } else if (direction) {
-                event.preventDefault();
-                const nextIndex = (index + direction + divisionTabs.length) % divisionTabs.length;
-                activateDivision(divisionTabs[nextIndex].dataset.divisionTab, true);
-            }
-        });
-    });
-}
 mobileMenu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => closeMobileMenu(false)));
 document.addEventListener('click', (event) => {
     if (mobileMenu?.classList.contains('is-open') && !mobileMenu.contains(event.target) && !menuToggle?.contains(event.target)) closeMobileMenu();

@@ -32,53 +32,17 @@ $finalCta = $homeSections->get('final_cta');
 $homeFinalSecondaryUrl = $finalCta?->payload['secondary_cta_url'] ?? null;
 if ($homeFinalSecondaryUrl === '#tools') $homeFinalSecondaryUrl = route('tools');
 $serviceRoutes = ['forex' => route('forex-academy'), 'development' => route('digital-systems'), 'studio' => route('creative-studio')];
-$businessUnitBySlug = $businessUnits->keyBy('slug');
-$divisionShowcase = [
-    'forex' => [
-        'label' => 'Financial Academy',
-        'eyebrow' => 'Student of Money',
-        'description' => 'Structured financial education covering market foundations, probability, trading systems and risk management.',
-        'cta' => 'Explore Financial Academy',
-        'evidence' => 'Learn with a practical framework',
-        'proof' => 'Courses and learning resources are organised around understanding risk, building a process and reviewing decisions.',
-    ],
-    'development' => [
-        'label' => 'Digital Software',
-        'eyebrow' => 'Business software',
-        'description' => 'Websites, management systems, customer portals and integrations designed around the way organisations work.',
-        'cta' => 'Explore Digital Software',
-        'evidence' => 'Software shaped around the workflow',
-        'proof' => 'We publish project records and case studies when the scope and status are ready to be shared.',
-    ],
-    'studio' => [
-        'label' => 'Creative Studio',
-        'eyebrow' => 'Photography and video',
-        'description' => 'Photography, videography and creative production for events, brands, individuals and organisations.',
-        'cta' => 'Explore Creative Studio',
-        'evidence' => 'Real people. Real places. Clear purpose.',
-        'proof' => 'Browse published assignments and galleries from the creative work we are able to show.',
-    ],
-];
-$homeHeroEyebrow = $homePage?->hero_eyebrow ?: 'MWANAFUNZI INVESTOR | TANZANIA';
-if (in_array($homeHeroEyebrow, ['Financial education for life', 'Mwanafunzi Investor | Tanzania'], true)) $homeHeroEyebrow = 'MWANAFUNZI INVESTOR | TANZANIA';
-$homeHeroTitle = $homePage?->hero_title ?: 'Practical education. Business software. Creative production.';
-$homeHeroHighlight = $homePage?->hero_highlight;
-if (in_array($homeHeroTitle, ['Become a', 'Practical education. Useful software. Professional creative work.'], true)) {
-    $homeHeroTitle = 'Practical education. Business software. Creative production.';
-    $homeHeroHighlight = null;
-}
-$homeHeroSummary = $homePage?->hero_summary ?: 'Mwanafunzi Investor brings together financial education, custom software development, and photography and video production for individuals and organisations.';
-if (blank($homePage?->hero_summary) || str_contains((string) $homePage?->hero_summary, 'Systematic Investments.') || str_contains((string) $homePage?->hero_summary, 'three focused services')) $homeHeroSummary = 'Mwanafunzi Investor brings together financial education, custom software development, and photography and video production for individuals and organisations.';
-$homeHeroPrimaryLabel = $homePage?->hero_primary_label ?: 'Explore our divisions';
-if ($homeHeroPrimaryLabel === 'Start Learning') $homeHeroPrimaryLabel = 'Explore our divisions';
-$homeHeroPrimaryUrl = $homePage?->hero_primary_url ?: '#divisions';
-if ($homeHeroPrimaryLabel === 'Explore our divisions') $homeHeroPrimaryUrl = '#divisions';
-$homeHeroSecondaryLabel = $homePage?->hero_secondary_label ?: 'Contact the team';
-if ($homeHeroSecondaryLabel === 'Explore Tools') $homeHeroSecondaryLabel = 'Contact the team';
-$homeHeroSecondaryUrl = $homePage?->hero_secondary_url ?: route('contact');
-if ($homeHeroSecondaryLabel === 'Contact the team') $homeHeroSecondaryUrl = route('contact');
-$homeHeroNote = $homePage?->hero_note ?: 'Financial Academy · Digital Software · Creative Studio';
-if ($homeHeroNote === 'Forex Education • Risk Management • Trading Systems • Portfolio Thinking') $homeHeroNote = 'Financial Academy · Digital Software · Creative Studio';
+$serviceImages = ['forex' => config('public.hero_defaults.learn'), 'development' => config('public.hero_defaults.tools'), 'studio' => config('public.hero_defaults.about')];
+$serviceEyebrows = ['forex' => 'Student of Money', 'development' => 'Build', 'studio' => 'Create'];
+$homeTitleHtml = $homePage?->hero_title && $homePage?->hero_highlight ? e($homePage->hero_title).'<br> <em>'.e($homePage->hero_highlight).'</em>' : ($homePage?->hero_title ? null : 'Practical education.<br> <em>Useful work.</em>');
+$homeHeroPrimaryLabel = $homePage?->hero_primary_label;
+$homeHeroPrimaryUrl = $homePage?->hero_primary_url;
+$homeHeroSecondaryLabel = $homePage?->hero_secondary_label;
+$homeHeroSecondaryUrl = $homePage?->hero_secondary_url;
+if ($homeHeroSecondaryUrl === '#tools') $homeHeroSecondaryUrl = route('tools');
+$homeHeroNote = $homePage?->hero_note;
+$homeHeroAside = $homePage?->hero_aside;
+$homeHeroAsideIndex = $homePage?->hero_aside_index;
 $homeSeoTitle = \App\Support\Seo::title($homePage?->seo_title, \App\Models\SiteSetting::getValue('default_seo_title'));
 $homeSeoDescription = $homePage?->seo_description ?: $seoDescription;
 $homeCanonical = \App\Support\Seo::resolve($homePage?->canonical_url, \App\Support\Seo::canonical('/'));
@@ -143,81 +107,47 @@ $homeOgImageUrl = $homeOgImage['url'] ?? $socialImageUrl;
         </div>
     </header>
     <main id="main-content" class="mother-home">
-        <section id="top" class="public-hero hero hero-home-hero public-hero-left public-hero-light public-hero-no-media" style="--hero-image-position:center center; --hero-overlay-strength:strong;">
-            <div class="public-hero-overlay" aria-hidden="true"></div>
-            <div class="container public-hero-inner">
-                <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span>{{ $homeHeroEyebrow }}</p>
-                @if($homeHeroHighlight)<h1>{{ $homeHeroTitle }}<br> <em>{{ $homeHeroHighlight }}</em></h1>@else<h1>{{ $homeHeroTitle }}</h1>@endif
-                <p class="lede">{{ $homeHeroSummary }}</p>
+        <x-public-hero id="top" class="hero hero-home-hero" :eyebrow="$homePage?->hero_eyebrow ?: 'Mwanafunzi Investor | Tanzania'" :title="$homePage?->hero_title ?: 'Practical education. Useful software. Professional creative work.'" :title-html="$homeTitleHtml" :summary="$homePage?->hero_summary ?: 'Mwanafunzi Investor brings together financial education, custom software development and creative production through three focused divisions.'" setting="hero_home_image" :fallback-image="config('public.hero_defaults.home')" :overlay="$homePage?->hero_overlay ?: 'strong'">
             <div class="hero-buttons">
-                <a class="button button-accent" href="{{ \App\Support\Seo::resolve($homeHeroPrimaryUrl, '#divisions') }}">{{ $homeHeroPrimaryLabel }} <span aria-hidden="true">↗</span></a>
-                <a class="text-link text-link-light" href="{{ \App\Support\Seo::resolve($homeHeroSecondaryUrl, route('contact')) }}">{{ $homeHeroSecondaryLabel }} <span aria-hidden="true">→</span></a>
+                <a class="button button-accent" href="{{ \App\Support\Seo::resolve($homeHeroPrimaryUrl ?: '#divisions', '#divisions') }}" target="{{ $homePage?->hero_primary_target ?: '_self' }}" @if(($homePage?->hero_primary_target ?: '_self') === '_blank') rel="noopener" @endif>{{ $homeHeroPrimaryLabel ?: 'Explore our divisions' }} <span aria-hidden="true">↗</span></a>
+                <a class="text-link text-link-light" href="{{ \App\Support\Seo::resolve($homeHeroSecondaryUrl ?: route('contact'), route('contact')) }}" target="{{ $homePage?->hero_secondary_target ?: '_self' }}" @if(($homePage?->hero_secondary_target ?: '_self') === '_blank') rel="noopener" @endif>{{ $homeHeroSecondaryLabel ?: 'Contact the team' }} <span aria-hidden="true">→</span></a>
             </div>
-            <p class="hero-note">{{ $homeHeroNote }}</p>
-            </div>
-        </section>
+            <p class="hero-note">{{ $homeHeroNote ?: 'Financial Academy · Digital Software · Creative Studio' }}</p>
+            <x-slot:aside>
+                <div class="hero-aside">
+                    <div class="hero-aside-rule"></div><p>{!! nl2br(e($homeHeroAside ?: "Three focused services.\nOne practical next step.")) !!}</p><span>{{ $homeHeroAsideIndex ?: '01 / 03' }}</span>
+                </div>
+            </x-slot:aside>
+        </x-public-hero>
 
-        <?php if ($brandIntro && $brandIntro->is_enabled && !empty($brandIntro->payload['cards'])): ?>
+        @if($brandIntro && $brandIntro->is_enabled && !empty($brandIntro->payload['cards']))
         <section class="mother-intro section" id="brand-intro">
             <div class="container mother-principles-strip">
-                <?php $brandCardIndex = 0; foreach ($brandIntro->payload['cards'] as $card): ?>
+                @foreach($brandIntro->payload['cards'] as $card)
                     <div>
-                        <span>{{ $card['index'] ?? str_pad($brandCardIndex + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                        <span>{{ $card['index'] ?? str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                         <strong>{{ $card['title'] ?? '' }}</strong>
                         <p>{{ $card['body'] ?? '' }}</p>
                     </div>
-                <?php $brandCardIndex++; endforeach; ?>
+                @endforeach
             </div>
         </section>
-        <?php endif; ?>
+        @endif
 
-        <?php if ($divisions && $divisions->is_enabled): ?>
-        <section class="mother-divisions mother-division-showcase section" id="{{ \App\Support\CmsContent::value($divisions, 'anchor_id', 'divisions') }}" data-division-showcase>
+        @if($divisions && $divisions->is_enabled)
+        <section class="mother-divisions section" id="{{ \App\Support\CmsContent::value($divisions, 'anchor_id', 'divisions') }}">
             <div class="container">
                 <div class="split-heading">
                     <div>
-                        <p class="eyebrow"><span class="eyebrow-line"></span>Three focused divisions</p>
-                        <h2 id="division-showcase-heading">Explore what we do</h2>
+                        <p class="eyebrow"><span class="eyebrow-line"></span>{{ \App\Support\CmsContent::value($divisions, 'eyebrow', 'The Mwanafunzi ecosystem') }}</p>
+                        <h2>{{ $divisions->heading }}</h2>
                     </div>
-                    <p class="body-copy">Choose the area closest to your next step and see how Mwanafunzi Investor can help.</p>
+                    @if($divisions->body)<p class="body-copy">{{ $divisions->body }}</p>@endif
                 </div>
-                <div class="division-tabs" role="tablist" aria-label="Mwanafunzi Investor divisions">
-                    <?php $divisionIndex = 0; foreach ($divisionShowcase as $slug => $division): ?>
-                        <button class="division-tab" id="division-tab-{{ $slug }}" type="button" role="tab" aria-selected="{{ $divisionIndex === 0 ? 'true' : 'false' }}" aria-controls="division-panel-{{ $slug }}" tabindex="{{ $divisionIndex === 0 ? '0' : '-1' }}" data-division-tab="{{ $slug }}">
-                            <span>{{ str_pad($divisionIndex + 1, 2, '0', STR_PAD_LEFT) }}</span>{{ $division['label'] }}<strong aria-hidden="true">↗</strong>
-                        </button>
-                    <?php $divisionIndex++; endforeach; ?>
-                </div>
-                <div class="division-panels" aria-labelledby="division-showcase-heading">
-                    <?php $divisionPanelIndex = 0; foreach ($divisionShowcase as $slug => $division): ?>
-                        <?php
-                            $businessUnit = $businessUnitBySlug->get($slug);
-                            $divisionProject = $businessUnit ? $featuredProjects->first(fn ($project) => $project->services->contains('business_unit_id', $businessUnit->id)) : null;
-                            $divisionImage = $divisionProject?->featured_image ? \App\Support\PublicHero::candidate($divisionProject->featured_image) : null;
-                        ?>
-                        <div class="division-panel" id="division-panel-{{ $slug }}" role="tabpanel" aria-labelledby="division-tab-{{ $slug }}" data-division-panel="{{ $slug }}" @if($divisionPanelIndex !== 0) hidden @endif>
-                            <div class="division-panel-copy">
-                                <p class="eyebrow"><span class="eyebrow-line"></span>{{ $division['eyebrow'] }}</p>
-                                <h3>{{ $division['label'] }}</h3>
-                                <p>{{ $division['description'] }}</p>
-                                <a class="text-link" href="{{ $serviceRoutes[$slug] }}">{{ $division['cta'] }} <span aria-hidden="true">→</span></a>
-                            </div>
-                            <div class="division-panel-evidence {{ $divisionImage ? 'has-media' : 'is-typographic' }}">
-                                @if($divisionImage)
-                                    <img src="{{ $divisionImage['url'] }}" @if($divisionImage['srcset']) srcset="{{ $divisionImage['srcset'] }}" sizes="(max-width: 760px) 100vw, 50vw" @endif alt="{{ $divisionProject->title }}" loading="lazy">
-                                    <div><span>Selected work</span><strong>{{ $divisionProject->title }}</strong></div>
-                                @else
-                                    <span class="division-evidence-label">Current evidence</span>
-                                    <strong>{{ $division['evidence'] }}</strong>
-                                    <p>{{ $division['proof'] }}</p>
-                                @endif
-                            </div>
-                        </div>
-                    <?php $divisionPanelIndex++; endforeach; ?>
-                </div>
+                <div class="mother-service-list">@foreach($businessUnits as $businessUnit)<x-service-preview :index="str_pad($loop->iteration, 2, '0', STR_PAD_LEFT)" :title="$businessUnit->name" :summary="$businessUnit->description" :href="$serviceRoutes[$businessUnit->slug] ?? route($businessUnit->route_name)" :image="$serviceImages[$businessUnit->slug] ?? config('public.hero_defaults.default')" :eyebrow="$serviceEyebrows[$businessUnit->slug] ?? 'Explore'" :tone="$businessUnit->slug" />@endforeach</div>
             </div>
         </section>
-        <?php endif; ?>
+        @endif
 
         @if($featuredProjects->isNotEmpty())
         <section class="mother-home-selected section" id="selected-work" aria-labelledby="selected-work-heading">
