@@ -33,7 +33,7 @@ $homeFinalSecondaryUrl = $finalCta?->payload['secondary_cta_url'] ?? null;
 if ($homeFinalSecondaryUrl === '#tools') $homeFinalSecondaryUrl = route('tools');
 $serviceRoutes = ['forex' => route('forex-academy'), 'development' => route('digital-systems'), 'studio' => route('creative-studio')];
 $serviceImages = ['forex' => config('public.hero_defaults.learn'), 'development' => config('public.hero_defaults.tools'), 'studio' => config('public.hero_defaults.about')];
-$serviceEyebrows = ['forex' => 'Learn', 'development' => 'Build', 'studio' => 'Create'];
+$serviceEyebrows = ['forex' => 'Student of Money', 'development' => 'Build', 'studio' => 'Create'];
 $homeTitleHtml = $homePage?->hero_title && $homePage?->hero_highlight ? e($homePage->hero_title).'<br> <em>'.e($homePage->hero_highlight).'</em>' : ($homePage?->hero_title ? null : 'Practical education.<br> <em>Useful work.</em>');
 $homeHeroPrimaryLabel = $homePage?->hero_primary_label;
 $homeHeroPrimaryUrl = $homePage?->hero_primary_url;

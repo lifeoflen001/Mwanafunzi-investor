@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Page;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -19,8 +20,10 @@ class PhaseOneCompanyPositioningTest extends TestCase
             ->assertSee('Useful software.')
             ->assertSee('Professional creative work.')
             ->assertSee('Explore our divisions')
+            ->assertSee('Student of Money')
             ->assertSee('What can we help you do?')
-            ->assertSee('How we work');
+            ->assertSee('How we work')
+            ->assertDontSee('Explore Tools');
 
         $this->get(route('about'))
             ->assertOk()
@@ -29,6 +32,17 @@ class PhaseOneCompanyPositioningTest extends TestCase
             ->assertSee('Financial Academy')
             ->assertSee('Digital Software')
             ->assertSee('Creative Studio');
+
+        $aboutPage = Page::where('key', 'about')->firstOrFail();
+        $teamSection = $aboutPage->sections()->where('key', 'team')->first();
+
+        if ($teamSection) {
+            $teamSection->update(['body' => '<br>']);
+
+            $this->get(route('about'))
+                ->assertOk()
+                ->assertDontSee('&lt;br&gt;', false);
+        }
 
         $this->get(route('services'))
             ->assertOk()

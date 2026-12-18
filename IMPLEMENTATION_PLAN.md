@@ -1,6 +1,6 @@
 # Implementation plan
 
-## Phase 1 — complete
+## Phase 1 — implemented; release QA remediation in progress
 
 - [x] Restructure the homepage around the existing Financial Academy, Digital Software and Creative Studio divisions.
 - [x] Add company positioning and practical messaging from the supplied blueprint.
@@ -11,7 +11,17 @@
 - [x] Standardise public CTAs around exploring a division or contacting the team.
 - [x] Preserve existing routes, authentication, CMS, project, team, testimonial and commerce functionality.
 - [x] Add non-destructive migration, feature coverage and project documentation.
+- [x] Correct the production legacy About hero copy and final homepage CTA through an additive migration.
+- [x] Prevent placeholder rich-text markup from rendering as visible team-section copy.
+
+### QA findings still open before Phase 1 can be marked complete
+
+- [ ] Run the additive content migration in production and verify the live About hero, final CTA and team section after deployment.
+- [ ] Complete responsive browser checks at 360, 390, 430, tablet, 1366, 1440 and large-desktop widths on a real browser/device set.
+- [ ] Capture browser-console output and investigate any third-party script errors separately from application tests.
+- [ ] Resolve the finance-specific mission/vision and homepage framework content after the owner confirms whether those sections remain on company-level pages.
+- [ ] Confirm production SEO/Search Console recrawl and metadata visibility after the copy correction.
 
 ## Phase 2 — not started
 
-Phase 2 has not been implemented. It should begin only after production review of Phase 1 and confirmation of the decisions in `BUSINESS_DECISIONS_REQUIRED.md`.
+Phase 2 has not been implemented. It should begin only after the Phase 1 release gates above are closed and the decisions in `BUSINESS_DECISIONS_REQUIRED.md` are confirmed.

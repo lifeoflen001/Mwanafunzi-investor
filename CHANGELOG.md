@@ -9,3 +9,11 @@
 - Added restrained responsive styles for the new company-level sections and cards.
 - Added a non-destructive CMS/navigation migration and a Phase 1 positioning feature test.
 - Preserved authentication, portal routing, commerce, CMS editing and existing page sections.
+
+## 2026-12-18 — Critical Phase 1 QA remediation
+
+- Added an additive migration for known production legacy About copy and the homepage `Explore Tools` CTA payload.
+- Suppressed empty/placeholder team-section rich text instead of displaying literal `<br>` markup.
+- Added regression assertions for the corrected homepage CTA and team-section placeholder handling.
+- Documented the remaining release gates: production migration verification, device-width QA, console capture, and owner decisions on finance-specific company-page content.
+- Restored the `Student of Money` label to the Financial Academy card on the homepage.

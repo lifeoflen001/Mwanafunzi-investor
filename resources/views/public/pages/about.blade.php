@@ -85,7 +85,12 @@
                 <p class="eyebrow"><span class="eyebrow-line"></span> {{ \App\Support\CmsContent::value($cmsTeam, 'eyebrow', 'The people behind the work') }}</p>
                 <h2>{{ $cmsTeam->heading }}</h2>
             </div>
-            @if($cmsTeam->body)<p>{{ $cmsTeam->body }}</p>@endif
+            @php
+                $teamBody = trim((string) $cmsTeam->body);
+                $teamBodyForCheck = trim(html_entity_decode(strip_tags($teamBody)));
+                $hasMeaningfulTeamBody = $teamBodyForCheck !== '' && ! preg_match('/^(?:<br\s*\/?>\s*)+$/i', $teamBodyForCheck);
+            @endphp
+            @if($hasMeaningfulTeamBody)<div class="body-copy">{!! \App\Support\RichText::render($teamBody) !!}</div>@endif
         </div>
         <div class="team-grid">
             @foreach($teamMembers as $member)
