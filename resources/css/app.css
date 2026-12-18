@@ -3181,8 +3181,6 @@ body input:focus-visible, body select:focus-visible, body textarea:focus-visible
 
 /* Phase 1 company-level presentation: keep the existing visual language while
    giving the homepage, About and Services pages a shared content rhythm. */
-.mother-home-selected,
-.mother-home-team { background:var(--paper); }
 .mother-home-process { background:var(--night); color:#fff; }
 .mother-home-process .eyebrow,
 .mother-home-process .body-copy { color:rgba(255,255,255,.68); }
@@ -3194,19 +3192,6 @@ body input:focus-visible, body select:focus-visible, body textarea:focus-visible
 .mother-home-process-grid span { color:var(--copper); font:11px var(--mono); }
 .mother-home-process-grid h3 { margin:32px 0 9px; color:#fff; font-size:20px; letter-spacing:-.035em; }
 .mother-home-process-grid p { max-width:240px; margin:0; color:rgba(255,255,255,.62); font-size:14px; line-height:1.6; }
-.mother-home-project-grid { margin-top:clamp(34px,4vw,52px); }
-.mother-home-project-grid .portfolio-project-card strong { margin-top:auto; padding-top:20px; color:var(--ink); font-size:12px; }
-.mother-home-project-grid .portfolio-project-card:hover strong { color:var(--copper-dark); }
-.mother-home-section-link { margin-top:26px; }
-.mother-home-team-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:clamp(34px,4vw,52px); }
-.mother-home-team-card { display:flex; min-width:0; flex-direction:column; overflow:hidden; border:1px solid var(--line); background:var(--paper-deep); transition:border-color .2s ease,transform .2s ease; }
-.mother-home-team-card:hover { border-color:var(--copper); transform:translateY(-3px); }
-.mother-home-team-card img { display:block; width:100%; aspect-ratio:1/1; object-fit:contain; background:var(--paper-deep); }
-.mother-home-team-card>div { position:relative; display:flex; flex:1; flex-direction:column; padding:20px; }
-.mother-home-team-card span { color:var(--copper-dark); font:10px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
-.mother-home-team-card h3 { margin:12px 0 7px; font-size:24px; letter-spacing:-.045em; }
-.mother-home-team-card p { margin:0; color:var(--muted); font-size:14px; line-height:1.55; }
-.mother-home-team-card strong { position:absolute; right:20px; bottom:19px; color:var(--copper-dark); font-size:20px; font-weight:400; }
 .about-divisions-section { background:var(--paper-deep); }
 .about-division-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; margin-top:clamp(34px,4vw,52px); background:var(--line); border:1px solid var(--line); }
 .about-division-card { display:flex; min-height:260px; flex-direction:column; padding:25px; background:var(--paper); transition:background .2s ease,color .2s ease; }
@@ -3222,19 +3207,18 @@ body input:focus-visible, body select:focus-visible, body textarea:focus-visible
 .services-how-to-choose { background:var(--paper); }
 
 @media (max-width:980px) and (min-width:761px) {
-    .mother-home-team-grid,.about-division-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .about-division-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .mother-home-process-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .mother-home-process-grid>div:nth-child(2) { border-right:0; }
     .mother-home-process-grid>div:nth-child(n+3) { border-top:1px solid rgba(255,255,255,.16); }
 }
 
 @media (max-width:760px) {
-    .mother-home-process-grid,.mother-home-team-grid,.about-division-grid { grid-template-columns:1fr; }
+    .mother-home-process-grid,.about-division-grid { grid-template-columns:1fr; }
     .mother-home-process-grid { border-top:0; }
     .mother-home-process-grid>div,.mother-home-process-grid>div+div { min-height:0; padding:22px 0; border-right:0; border-top:1px solid rgba(255,255,255,.16); }
     .mother-home-process-grid>div:first-child { border-top:1px solid rgba(255,255,255,.24); }
     .mother-home-process-grid h3 { margin-top:14px; }
-    .mother-home-team-card img { aspect-ratio:1/1.02; }
     .about-division-card { min-height:230px; }
 }
 .cookie-registry-table table { width:100%; border-collapse:collapse; }

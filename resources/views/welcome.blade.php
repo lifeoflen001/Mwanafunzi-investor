@@ -149,30 +149,6 @@ $homeOgImageUrl = $homeOgImage['url'] ?? $socialImageUrl;
         </section>
         @endif
 
-        @if($featuredProjects->isNotEmpty())
-        <section class="mother-home-selected section" id="selected-work" aria-labelledby="selected-work-heading">
-            <div class="container">
-                <div class="split-heading">
-                    <div>
-                        <p class="eyebrow"><span class="eyebrow-line"></span> Selected work</p>
-                        <h2 id="selected-work-heading">Work that shows what we can do.</h2>
-                    </div>
-                    <p class="body-copy">Explore selected projects across software development and creative production. Each project includes its scope and current status so you can understand the work behind it.</p>
-                </div>
-                <div class="portfolio-project-grid mother-home-project-grid">
-                    @foreach($featuredProjects as $project)
-                        @php($projectImage = $project->featured_image ? \App\Support\PublicHero::candidate($project->featured_image) : null)
-                        <a class="portfolio-project-card" href="{{ route('projects.show', $project) }}">
-                            @if($projectImage)<img src="{{ $projectImage['url'] }}" @if($projectImage['srcset']) srcset="{{ $projectImage['srcset'] }}" sizes="(max-width: 760px) 100vw, 33vw" @endif alt="{{ $project->title }}" loading="lazy">@endif
-                            <div><span>{{ $project->statusLabel() }}@if($project->project_type) · {{ $project->project_type }}@endif</span><h3>{{ $project->title }}</h3><p>{{ $project->short_description }}</p><strong class="text-link">View project <span aria-hidden="true">→</span></strong></div>
-                        </a>
-                    @endforeach
-                </div>
-                <a class="text-link mother-home-section-link" href="{{ route('projects') }}">View all projects <span aria-hidden="true">→</span></a>
-            </div>
-        </section>
-        @endif
-
         <section class="mother-home-process section" id="how-we-work" aria-labelledby="how-we-work-heading">
             <div class="container">
                 <div class="split-heading">

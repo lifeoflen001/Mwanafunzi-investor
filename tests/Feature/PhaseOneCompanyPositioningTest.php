@@ -23,6 +23,8 @@ class PhaseOneCompanyPositioningTest extends TestCase
             ->assertSee('Student of Money')
             ->assertSee('What can we help you do?')
             ->assertSee('How we work')
+            ->assertDontSee('Work that shows what we can do.')
+            ->assertDontSee('mother-home-team-grid')
             ->assertDontSee('Explore Tools');
 
         $this->get(route('about'))

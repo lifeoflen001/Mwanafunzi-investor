@@ -134,10 +134,9 @@ class PublicSiteController extends Controller
     public function home()
     {
         $homePage = $this->cmsPage('home');
-        $featuredProjects = Project::published()->where('is_featured', true)->with(['services', 'gallery'])->orderBy('display_order')->limit(4)->get();
         $featuredServices = Service::active()->where('is_featured', true)->orderBy('sort_order')->limit(4)->get();
         $featuredTestimonials = Testimonial::published()->where('is_featured', true)->with('project')->orderBy('sort_order')->limit(8)->get();
-        PublicHero::preloadMedia($featuredProjects->pluck('featured_image')->merge($featuredServices->pluck('featured_image')));
+        PublicHero::preloadMedia($featuredServices->pluck('featured_image'));
         $this->preloadTestimonialMedia($featuredTestimonials);
 
         return view('welcome', [
@@ -147,7 +146,6 @@ class PublicSiteController extends Controller
             'courses' => Course::published()->orderBy('sort_order')->limit(4)->get(),
             'featuredArticle' => Article::featured()->with('category')->first(),
             'featuredServices' => $featuredServices,
-            'featuredProjects' => $featuredProjects,
             'featuredTestimonials' => $featuredTestimonials,
         ]);
     }
