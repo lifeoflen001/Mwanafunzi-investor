@@ -132,4 +132,4 @@ jobs:
             "$TARGET:$REMOTE/"
 
           ssh "${OPTIONS[@]}" -p "$SSH_PORT" "$TARGET" \
-            "bash '$REMOTE/deploy-cpanel.sh' '$RELEASE' 'database/migrations/2026_11_12_000001_add_soft_deletes_to_media.php'"
+            "bash '$REMOTE/deploy-cpanel.sh' '$RELEASE' 'database/migrations/2026_12_18_000001_implement_phase_one_company_positioning.php'"
