@@ -265,27 +265,6 @@ $homeOgImageUrl = $homeOgImage['url'] ?? $socialImageUrl;
             </div>
         </section>
 
-        @if($teamMembers->isNotEmpty())
-        <section class="mother-home-team section" id="meet-the-team" aria-labelledby="meet-the-team-heading">
-            <div class="container">
-                <div class="split-heading">
-                    <div><p class="eyebrow"><span class="eyebrow-line"></span> The people behind the work</p><h2 id="meet-the-team-heading">A small team with practical responsibilities.</h2></div>
-                    <p class="body-copy">Meet the people responsible for the education, software and creative work published here.</p>
-                </div>
-                <div class="mother-home-team-grid">
-                    @foreach($teamMembers as $member)
-                        <a class="mother-home-team-card" href="{{ route('team.show', $member->slug) }}">
-                            @php($memberImage = $member->portrait ? \App\Support\PublicHero::candidate($member->portrait) : null)
-                            @if($memberImage)<img src="{{ $memberImage['url'] }}" @if($memberImage['srcset']) srcset="{{ $memberImage['srcset'] }}" sizes="(max-width: 760px) 100vw, 30vw" @endif alt="{{ $member->name }}" loading="lazy">@endif
-                            <div><span>{{ $member->role ?: 'Mwanafunzi Investor team' }}</span><h3>{{ $member->name }}</h3><p>{{ $member->short_intro }}</p><strong aria-hidden="true">↗</strong></div>
-                        </a>
-                    @endforeach
-                </div>
-                <a class="text-link mother-home-section-link" href="{{ route('about') }}#meet-the-team">Meet the team <span aria-hidden="true">→</span></a>
-            </div>
-        </section>
-        @endif
-
         @if($framework && $framework->is_enabled)
         @include('public.home.framework', ['section' => $framework])
         @endif
