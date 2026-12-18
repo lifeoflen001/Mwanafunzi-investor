@@ -15,7 +15,7 @@
 - [x] Prevent placeholder rich-text markup from rendering as visible team-section copy.
 - [x] Replace the homepage generic hero imagery with a clean brand surface and product-led company positioning.
 - [x] Add an accessible Financial Academy / Digital Software / Creative Studio showcase with real-project evidence fallback behavior.
-- [x] Preserve CMS homepage overrides through an additive product-led copy migration.
+- [x] Preserve CMS homepage overrides while guarding known legacy homepage defaults.
 
 ### QA findings still open before Phase 1 can be marked complete
 

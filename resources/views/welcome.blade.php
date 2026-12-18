@@ -60,14 +60,25 @@ $divisionShowcase = [
     ],
 ];
 $homeHeroEyebrow = $homePage?->hero_eyebrow ?: 'MWANAFUNZI INVESTOR | TANZANIA';
+if (in_array($homeHeroEyebrow, ['Financial education for life', 'Mwanafunzi Investor | Tanzania'], true)) $homeHeroEyebrow = 'MWANAFUNZI INVESTOR | TANZANIA';
 $homeHeroTitle = $homePage?->hero_title ?: 'Practical education. Business software. Creative production.';
 $homeHeroHighlight = $homePage?->hero_highlight;
+if (in_array($homeHeroTitle, ['Become a', 'Practical education. Useful software. Professional creative work.'], true)) {
+    $homeHeroTitle = 'Practical education. Business software. Creative production.';
+    $homeHeroHighlight = null;
+}
 $homeHeroSummary = $homePage?->hero_summary ?: 'Mwanafunzi Investor brings together financial education, custom software development, and photography and video production for individuals and organisations.';
+if (blank($homePage?->hero_summary) || str_contains((string) $homePage?->hero_summary, 'Systematic Investments.') || str_contains((string) $homePage?->hero_summary, 'three focused services')) $homeHeroSummary = 'Mwanafunzi Investor brings together financial education, custom software development, and photography and video production for individuals and organisations.';
 $homeHeroPrimaryLabel = $homePage?->hero_primary_label ?: 'Explore our divisions';
+if ($homeHeroPrimaryLabel === 'Start Learning') $homeHeroPrimaryLabel = 'Explore our divisions';
 $homeHeroPrimaryUrl = $homePage?->hero_primary_url ?: '#divisions';
+if ($homeHeroPrimaryLabel === 'Explore our divisions') $homeHeroPrimaryUrl = '#divisions';
 $homeHeroSecondaryLabel = $homePage?->hero_secondary_label ?: 'Contact the team';
+if ($homeHeroSecondaryLabel === 'Explore Tools') $homeHeroSecondaryLabel = 'Contact the team';
 $homeHeroSecondaryUrl = $homePage?->hero_secondary_url ?: route('contact');
+if ($homeHeroSecondaryLabel === 'Contact the team') $homeHeroSecondaryUrl = route('contact');
 $homeHeroNote = $homePage?->hero_note ?: 'Financial Academy · Digital Software · Creative Studio';
+if ($homeHeroNote === 'Forex Education • Risk Management • Trading Systems • Portfolio Thinking') $homeHeroNote = 'Financial Academy · Digital Software · Creative Studio';
 $homeSeoTitle = \App\Support\Seo::title($homePage?->seo_title, \App\Models\SiteSetting::getValue('default_seo_title'));
 $homeSeoDescription = $homePage?->seo_description ?: $seoDescription;
 $homeCanonical = \App\Support\Seo::resolve($homePage?->canonical_url, \App\Support\Seo::canonical('/'));
