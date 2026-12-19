@@ -43,7 +43,9 @@ class SeoTest extends TestCase
             ->assertSee('content="site-key"', false)
             ->assertSee('https://www.google.com/recaptcha/api.js?render=site-key', false)
             ->assertSee('name="recaptcha_token"', false)
-            ->assertSee('This site is protected by reCAPTCHA.', false);
+            ->assertSee('This site is protected by reCAPTCHA and the Google', false)
+            ->assertSee('https://policies.google.com/privacy', false)
+            ->assertSee('https://policies.google.com/terms', false);
     }
 
     public function test_auth_recaptcha_configuration_precedes_the_vite_module(): void
