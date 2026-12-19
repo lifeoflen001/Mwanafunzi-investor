@@ -6856,6 +6856,21 @@ body .site-footer .footer-newsletter-form input#footer-newsletter-email::placeho
     padding:28px 20px;
     background:var(--white);
 }
+
+/* Keep the homepage positioning clear: a small orange signature above the tighter hero statement. */
+.hero-home-hero .public-hero-accent-label {
+    margin:0 0 10px;
+    color:var(--copper);
+    font:600 clamp(10px,1vw,13px)/1.2 var(--mono);
+    letter-spacing:.14em;
+    text-transform:uppercase;
+}
+.hero-home-hero h1 {
+    max-width:780px;
+    font-size:clamp(38px,5.2vw,72px);
+    line-height:1.02;
+    letter-spacing:-.055em;
+}
 @media (max-width:760px) {
     .platform-course-list { gap:12px; }
     .platform-course-list .course-row {
@@ -6865,4 +6880,6 @@ body .site-footer .footer-newsletter-form input#footer-newsletter-email::placeho
     .platform-course-list .course-row,
     .platform-course-list .course-row:hover,
     .platform-course-list .course-row:focus-visible { padding:22px 14px; }
+    .hero-home-hero .public-hero-accent-label { font-size:10px; }
+    .hero-home-hero h1 { font-size:clamp(34px,10vw,54px); }
 }

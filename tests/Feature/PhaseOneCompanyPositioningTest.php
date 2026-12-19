@@ -19,6 +19,7 @@ class PhaseOneCompanyPositioningTest extends TestCase
             ->assertSee('Practical education.')
             ->assertSee('Useful software.')
             ->assertSee('Professional creative work.')
+            ->assertSee('public-hero-accent-label', false)
             ->assertSee('Explore our divisions')
             ->assertSee('Student of Money')
             ->assertSee('What can we help you do?')

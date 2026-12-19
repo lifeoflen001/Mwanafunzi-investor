@@ -11,6 +11,7 @@
     'focalPoint' => 'center center',
     'textColor' => 'light',
     'compact' => false,
+    'accentLabel' => null,
     'metadata' => null,
     'breadcrumbs' => [],
 ])
@@ -66,6 +67,7 @@
     <div class="public-hero-overlay" aria-hidden="true"></div>
     <div class="container public-hero-inner">
         @if($eyebrow)<p class="eyebrow {{ $textColor === 'light' ? 'eyebrow-light' : '' }}"><span class="eyebrow-line"></span>{{ $eyebrow }}</p>@endif
+        @if($accentLabel)<p class="public-hero-accent-label">{{ $accentLabel }}</p>@endif
         @if($titleHtml)<h1>{!! $titleHtml !!}</h1>@elseif($title)<h1>{{ $title }}</h1>@endif
         @if($summary)<p class="lede">{{ $summary }}</p>@endif
         @if($metadata)<div class="public-hero-metadata">@foreach((array) $metadata as $item)<span>{{ $item }}</span>@endforeach</div>@endif
