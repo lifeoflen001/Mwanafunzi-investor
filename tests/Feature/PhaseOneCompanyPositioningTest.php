@@ -53,6 +53,6 @@ class PhaseOneCompanyPositioningTest extends TestCase
             ->assertSee('Start with the kind of help you need.')
             ->assertSee('Explore courses')
             ->assertSee('Discuss a software project')
-            ->assertSee('Request a creative quote');
+            ->assertSee('Discuss a photography project');
     }
 }

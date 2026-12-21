@@ -29,7 +29,7 @@
                 $divisionDetails = [
                     'forex' => ['fit' => 'Structured education for beginners and developing traders.', 'answer' => 'Learn market concepts, probability, risk planning and disciplined decision processes.', 'label' => 'Explore courses', 'url' => route('courses')],
                     'development' => ['fit' => 'Websites, portals, dashboards and custom workflows for organisations.', 'answer' => 'Start with the business problem, the people involved and the outcome the system needs to support.', 'label' => 'Discuss a software project', 'url' => route('digital-systems')],
-                    'studio' => ['fit' => 'Photography, video and production support for people, brands and organisations.', 'answer' => 'Share the occasion or brief and we will confirm the right scope, availability and quote.', 'label' => 'Request a creative quote', 'url' => route('creative-studio.book')],
+                    'studio' => ['fit' => 'Photography, video and production support for people, brands and organisations.', 'answer' => 'Share the occasion or brief and we will confirm the right scope, availability and quote.', 'label' => 'Discuss a photography project', 'url' => route('creative-studio.book')],
                 ][$businessUnit->slug] ?? ['fit' => $businessUnit->description, 'answer' => $businessUnit->description, 'label' => 'Explore '.$businessUnit->name, 'url' => $serviceRoutes[$businessUnit->slug] ?? route('contact')];
             @endphp
             <a class="portfolio-division-card" href="{{ $serviceRoutes[$businessUnit->slug] ?? ($businessUnit->route_name ? route($businessUnit->route_name) : route('contact')) }}"><span>{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
