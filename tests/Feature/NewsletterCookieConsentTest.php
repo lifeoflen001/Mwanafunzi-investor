@@ -99,7 +99,7 @@ class NewsletterCookieConsentTest extends TestCase
 
     public function test_public_cookie_policy_and_footer_controls_render(): void
     {
-        $this->get(route('home'))->assertOk()->assertSee('data-cookie-consent', false)->assertSee('data-newsletter-form', false)->assertSee('footer-contact-newsletter', false)->assertSee('Cookie Preferences')->assertSee('Refund Policy')->assertSee('Cookie Policy');
+        $this->get(route('home'))->assertOk()->assertSee('data-cookie-consent', false)->assertSee('data-newsletter-form', false)->assertSee('footer-contact-newsletter', false)->assertSee('footer-social-newsletter', false)->assertSee('Cookie Preferences')->assertSee('Refund Policy')->assertSee('Cookie Policy');
         $this->get(route('cookie-policy'))->assertOk()->assertSee('Cookie policy')->assertSee('laravel_session');
         $this->assertTrue(CookieConsentSettings::all()['enabled']);
     }

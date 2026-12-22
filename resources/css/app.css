@@ -3319,6 +3319,8 @@ body input:focus-visible, body select:focus-visible, body textarea:focus-visible
 }
 .site-footer .footer-newsletter-row { padding:32px 0 40px; }
 .site-footer .footer-bottom { padding:16px 0; }
+.site-footer .footer-newsletter-row { border-bottom:1px solid rgba(255,255,255,.1); }
+.site-footer .footer-newsletter-copy .footer-social-newsletter { margin-top:22px; padding-top:0; border-top:0; }
 
 @media (max-width:760px) {
     .site-footer .footer-group a,
