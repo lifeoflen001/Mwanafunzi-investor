@@ -5542,6 +5542,29 @@ body input:focus-visible, body select:focus-visible, body textarea:focus-visible
     }
 }
 
+/* A collapsed rail must never retain an expanded submenu. Flyouts are opened by
+   pointer/focus state in app.js, so a stale active route cannot leave one stuck. */
+.admin-portal .admin-shell.is-sidebar-collapsed .portal-sidebar-footer .portal-status,
+.admin-portal .admin-shell.is-sidebar-collapsed .portal-sidebar-footer .portal-signout {
+    font-size:0;
+    line-height:0;
+    white-space:nowrap;
+}
+
+@media (min-width:761px) {
+    .admin-portal .admin-shell.is-sidebar-collapsed .admin-nav-parent .admin-nav-submenu {
+        display:none;
+    }
+
+    .admin-portal .admin-shell.is-sidebar-collapsed .admin-nav-parent.is-admin-nav-flyout .admin-nav-submenu {
+        display:grid;
+    }
+
+    .admin-portal .admin-shell.is-sidebar-collapsed .admin-nav-parent.is-admin-nav-flyout .admin-nav-submenu[hidden] {
+        display:none;
+    }
+}
+
 /* Shared card interaction: light surfaces at rest, neutral dark surface on hover/focus. */
 .platform-card,
 .article-card,

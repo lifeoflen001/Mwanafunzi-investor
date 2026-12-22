@@ -131,6 +131,7 @@ const adminSidebar = document.querySelector('[data-admin-sidebar]');
 const adminSidebarCollapseKey = adminShell?.classList.contains('account-shell') ? 'mwanafunzi-account-sidebar-collapsed' : 'mwanafunzi-admin-sidebar-collapsed';
 const portalSidebarLabel = adminShell?.classList.contains('account-shell') ? 'student' : 'admin';
 const isAdminMobile = () => window.matchMedia('(max-width: 760px)').matches;
+const isCollapsedDesktopSidebar = () => Boolean(adminShell?.classList.contains('is-sidebar-collapsed') && !isAdminMobile());
 const syncAdminSidebarToggle = () => {
     if (!adminShell || !adminSidebarToggle) return;
     const mobileOpen = adminShell.classList.contains('is-sidebar-open');
@@ -159,6 +160,8 @@ adminSidebarToggle?.addEventListener('click', () => {
     const isCollapsed = adminShell?.classList.toggle('is-sidebar-collapsed') || false;
     window.localStorage.setItem(adminSidebarCollapseKey, String(isCollapsed));
     syncAdminSidebarToggle();
+    syncAdminNavForSidebar();
+    sidebarTooltip?.hide(true);
 });
 window.addEventListener('resize', syncAdminSidebarToggle, { passive: true });
 syncAdminSidebarToggle();
@@ -170,15 +173,16 @@ const adminNavStateKey = 'mwanafunzi-admin-nav-open';
 const adminNavToggles = [...(adminSidebar?.querySelectorAll('[data-admin-nav-toggle]') || [])];
 let adminNavState = {};
 try { adminNavState = JSON.parse(window.localStorage.getItem(adminNavStateKey) || '{}') || {}; } catch { adminNavState = {}; }
-const setAdminNavState = (toggle, open, persist = true) => {
+const setAdminNavState = (toggle, open, persist = true, fromHover = false) => {
     const submenu = document.getElementById(toggle.getAttribute('aria-controls'));
     const parent = toggle.closest('[data-admin-nav-parent]');
     if (!submenu || !parent) return;
+    if (isCollapsedDesktopSidebar() && open && !fromHover) open = false;
     submenu.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', `${open ? 'Collapse' : 'Expand'} ${toggle.dataset.navLabel || 'module'} navigation`);
     parent.classList.toggle('is-open', open);
-    const flyout = open && !isAdminMobile() && adminShell?.classList.contains('is-sidebar-collapsed');
+    const flyout = open && isCollapsedDesktopSidebar();
     if (flyout) {
         const rect = parent.getBoundingClientRect();
         parent.classList.add('is-admin-nav-flyout');
@@ -202,9 +206,38 @@ adminNavToggles.forEach((toggle) => {
         const isOpen = toggle.getAttribute('aria-expanded') === 'true';
         setAdminNavState(toggle, !isOpen);
     });
+    const parent = toggle.closest('[data-admin-nav-parent]');
+    parent?.addEventListener('pointerenter', () => {
+        if (isCollapsedDesktopSidebar()) setAdminNavState(toggle, true, false, true);
+    });
+    parent?.addEventListener('pointerleave', () => {
+        if (isCollapsedDesktopSidebar()) setAdminNavState(toggle, false, false, true);
+    });
+    parent?.addEventListener('focusin', () => {
+        if (isCollapsedDesktopSidebar()) setAdminNavState(toggle, true, false, true);
+    });
+    parent?.addEventListener('focusout', (event) => {
+        if (isCollapsedDesktopSidebar() && !parent.contains(event.relatedTarget)) setAdminNavState(toggle, false, false, true);
+    });
 });
+function syncAdminNavForSidebar() {
+    adminNavToggles.forEach((toggle) => {
+        const parent = toggle.closest('[data-admin-nav-parent]');
+        if (isCollapsedDesktopSidebar()) {
+            setAdminNavState(toggle, false, false, true);
+            return;
+        }
+        const key = parent?.dataset.navKey;
+        const routeActive = toggle.dataset.navActive === 'true';
+        setAdminNavState(toggle, routeActive || adminNavState[key] === true, false);
+    });
+}
 const refreshAdminNavFlyouts = () => adminNavToggles.forEach((toggle) => {
-    if (toggle.getAttribute('aria-expanded') === 'true') setAdminNavState(toggle, true, false);
+    const parent = toggle.closest('[data-admin-nav-parent]');
+    if (isCollapsedDesktopSidebar()) {
+        const shouldShow = Boolean(parent?.matches(':hover') || parent?.contains(document.activeElement));
+        setAdminNavState(toggle, shouldShow, false, true);
+    } else if (toggle.getAttribute('aria-expanded') === 'true') setAdminNavState(toggle, true, false);
 });
 window.addEventListener('resize', refreshAdminNavFlyouts, { passive: true });
 document.addEventListener('scroll', refreshAdminNavFlyouts, true);
