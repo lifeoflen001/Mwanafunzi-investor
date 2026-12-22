@@ -108,14 +108,6 @@
                     </nav>
                 </div>
             </div>
-            <div class="portal-sidebar-footer">
-                <span class="portal-status portal-status-accent"><i></i> System online</span>
-                @auth
-                    <form method="post" action="{{ route('admin.logout') }}">@csrf<button class="portal-signout" type="submit">Sign out</button></form>
-                @else
-                    <a href="{{ \App\Support\PortalLinks::adminLogin() }}" target="_blank" rel="noopener">Admin sign in</a>
-                @endauth
-            </div>
         </aside>
         <div class="admin-sidebar-backdrop" data-admin-sidebar-close></div>
         <div class="portal-main">
