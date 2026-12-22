@@ -11,7 +11,6 @@
     $footerCopy = trim(preg_replace('/\s+/', ' ', str_replace('\\n', ' ', (string) ($footerCopy ?? 'Education, software and creative work for practical needs.'))));
     $footerCopyright = $footerCopyright ?? \App\Models\SiteSetting::getValue('footer_copyright', '© '.date('Y').' '.$brandName);
     $footerBottomStatement = $footerBottomStatement ?? \App\Models\SiteSetting::getValue('footer_bottom_statement', 'ALWAYS A MWANAFUNZI.');
-    $footerBrandContext = \App\Models\SiteSetting::getValue('footer_brand_context', 'Mwanafunzi Investor works across financial education, digital software and creative production. Choose a division to explore its services, work and next steps.');
     $footerCompanyLabel = \App\Models\SiteSetting::getValue('footer_company_label', 'Company');
     $footerExploreLabel = \App\Models\SiteSetting::getValue('footer_explore_label', 'Explore');
     $footerLegalLabel = \App\Models\SiteSetting::getValue('footer_legal_label', 'Legal');
@@ -40,7 +39,6 @@
                     <img class="brand-image brand-logo-light" src="{{ $brandLogoLightUrl }}" alt="{{ $brandName }}">
                 </a>
                 <p class="footer-tagline">{{ $footerCopy }}</p>
-                <p class="footer-brand-context">{{ $footerBrandContext }}</p>
             </div>
 
             <div class="footer-links">
