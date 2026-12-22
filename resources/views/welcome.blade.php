@@ -149,28 +149,6 @@ $homeOgImageUrl = $homeOgImage['url'] ?? $socialImageUrl;
         </section>
         @endif
 
-        <section class="mother-home-process section" id="how-we-work" aria-labelledby="how-we-work-heading">
-            <div class="container">
-                <div class="split-heading">
-                    <div>
-                        <p class="eyebrow"><span class="eyebrow-line"></span> How we work</p>
-                        <h2 id="how-we-work-heading">A clear process from first conversation to delivery.</h2>
-                    </div>
-                    <p class="body-copy">We ask about the goal, agree the scope, do the work in visible stages, then review the result before handover.</p>
-                </div>
-                <div class="mother-home-process-grid">
-                    @foreach([
-                        ['title' => 'Understand', 'body' => 'We ask about the goal, users and constraints.'],
-                        ['title' => 'Agree the scope', 'body' => 'We define deliverables, responsibilities and priorities.'],
-                        ['title' => 'Do the work', 'body' => 'We build or produce in agreed stages.'],
-                        ['title' => 'Review and hand over', 'body' => 'We test, share the finished work and explain what comes next.'],
-                    ] as $step)
-                        <div><span>{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span><h3>{{ $step['title'] }}</h3><p>{{ $step['body'] }}</p></div>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-
         @if($framework && $framework->is_enabled)
         @include('public.home.framework', ['section' => $framework])
         @endif
