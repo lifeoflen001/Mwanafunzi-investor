@@ -14,15 +14,17 @@ use App\Models\Product;
 use App\Models\Project;
 use App\Models\Service;
 use App\Models\StudioInquiry;
+use App\Models\SiteSetting;
 use App\Models\Testimonial;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class AdminSearchController extends Controller
 {
     public function index(Request $request)
     {
-        $data = $request->validate(['q' => ['nullable', 'string', 'max:120'], 'type' => ['nullable', 'in:all,Page,Course,Product,Article,Comment,Order,Enquiry,Customer,Topic,Media,Service,Project,Testimonial']]);
+        $data = $request->validate(['q' => ['nullable', 'string', 'max:120'], 'type' => ['nullable', 'in:all,Page,Course,Product,Article,Comment,Order,Enquiry,Customer,Topic,Media,Service,Project,Testimonial,Setting']]);
         $term = trim((string) ($data['q'] ?? ''));
         $type = $data['type'] ?? 'all';
         $results = $this->searchResults($term, 20, $type);
@@ -63,6 +65,7 @@ class AdminSearchController extends Controller
         if ($include('Service')) $results = $results->merge(Service::withTrashed()->select(['id', 'title', 'slug', 'is_active'])->where(fn ($query) => $query->where('title', 'like', $like)->orWhere('slug', 'like', $like))->limit($limit)->get()->map(fn ($item) => $this->result('Service', $item->title, route('admin.services.edit', $item), $item->is_active ? 'active' : 'hidden')));
         if ($include('Project')) $results = $results->merge(Project::withTrashed()->select(['id', 'title', 'slug', 'status'])->where(fn ($query) => $query->where('title', 'like', $like)->orWhere('slug', 'like', $like))->limit($limit)->get()->map(fn ($item) => $this->result('Project', $item->title, route('admin.projects.edit', $item), $item->status)));
         if ($include('Testimonial')) $results = $results->merge(Testimonial::withTrashed()->select(['id', 'client_name', 'company', 'testimonial', 'is_published'])->where(fn ($query) => $query->where('client_name', 'like', $like)->orWhere('company', 'like', $like)->orWhere('testimonial', 'like', $like))->limit($limit)->get()->map(fn ($item) => $this->result('Testimonial', $item->client_name, route('admin.testimonials.edit', $item), $item->is_published ? 'published' : 'draft')));
+        if ($include('Setting')) $results = $results->merge(SiteSetting::select(['id', 'key', 'type'])->where('key', 'like', $like)->limit($limit)->get()->map(fn ($item) => $this->result('Setting', Str::headline($item->key), route('admin.settings'), $item->type ?: 'text')));
 
         return $results->values();
     }

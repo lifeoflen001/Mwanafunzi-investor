@@ -1127,6 +1127,10 @@ class PlatformRoutesTest extends TestCase
 
         $this->actingAs($admin)->get(route('admin.search', ['q' => 'Forex']))
             ->assertOk()->assertSee('Search the desk')->assertSee('Forex');
+        SiteSetting::updateOrCreate(['key' => 'footer_copy'], ['value' => 'Footer content', 'type' => 'string']);
+        SiteSetting::forgetCache();
+        $this->actingAs($admin)->get(route('admin.search', ['q' => 'footer']))
+            ->assertOk()->assertSee('Footer Copy')->assertSee('Setting');
         $this->actingAs($admin)->get(route('admin.search.suggestions', ['q' => 'Forex']))
             ->assertOk()->assertJsonStructure(['total', 'groups']);
 
